@@ -6,10 +6,12 @@ window.__wahgHall=true;
 const doc=document, root=doc.documentElement, $=(s,p=doc)=>p?.querySelector(s), $$=(s,p=doc)=>Array.from(p?.querySelectorAll(s)||[]);
 const en=root.lang.startsWith('en'), tr=(ar,eng)=>en?eng:ar;
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),txt=n=>n?.textContent.trim()||'';
-const href=(v)=>{try{const u=new URL(v,location.origin);return u.origin===location.origin?u.pathname+u.search+u.hash:'/'}catch{return '/'}};
+const href=(v)=>{try{const a=doc.createElement('a');a.href=v;return a.origin===location.origin?a.pathname+a.search+a.hash:'/'}catch{return '/'}};
 const node=(tag,cls,html='')=>{let el=doc.createElement(tag);el.className=cls;el.innerHTML=html;return el};
 const put=(el,html)=>{if(el&&(el._wh!==html||html&&!el.hasChildNodes())){el._wh=html;el.innerHTML=html}};
 const font=doc.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Readex+Pro:wght@400;500;600;700&display=swap';doc.head.append(font);
+const STATIC_CATALOG=[{"id":"product-745734","name":"اشتراك Netflix لمدة شهر | ملف خاص","url":"/netflix-private-profile-month","cat":"المسلسلات و الافلام","amount":14.99,"sku":"18FOJED","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745734.jpg","price":"14.99"},{"id":"product-745735","name":"اشتراك Netflix لمدة شهر | ملف مشترك","url":"/t8erhro/اشتراك Netflix لمدة شهر  ملف مشترك","cat":"المسلسلات و الافلام","amount":7.99,"sku":"T8ERHRO","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745735.jpg","price":"7.99"},{"id":"product-745737","name":"اشتراك شاهد VIP لمدة شهر | ملف خاص","url":"/7il5grw/اشتراك شاهد VIP لمدة شهر  ملف خاص","cat":"المسلسلات و الافلام","amount":8.0,"sku":"7IL5GRW","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745737.jpg","price":"8"},{"id":"product-745738","name":"اشتراك شاهد لمدة 3 أشهر | على إيميلك","url":"/0ut60jb/اشتراك شاهد لمدة 3 أشهر  على إيميلك","cat":"المسلسلات و الافلام","amount":55.0,"sku":"0UT60JB","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745738.jpg","price":"55"},{"id":"product-745739","name":"اشتراك شاهد لمدة سنة | على إيميلك","url":"/j535vh4/اشتراك شاهد لمدة سنة  على إيميلك","cat":"المسلسلات و الافلام","amount":165.0,"sku":"J535VH4","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745739.jpg","price":"165"},{"id":"product-745740","name":"اشتراك OSN+ 4K لمدة شهر | ملف خاص","url":"/xbt9hio/اشتراك OSN 4K لمدة شهر  ملف خاص","cat":"المسلسلات و الافلام","amount":9.99,"sku":"XBT9HIO","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745740.jpg","price":"9.99"},{"id":"product-745741","name":"اشتراك OSN+ 4K لمدة 6 أشهر","url":"/l637cmm/اشتراك OSN 4K لمدة 6 أشهر","cat":"المسلسلات و الافلام","amount":8.99,"sku":"L637CMM","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745741.jpg","price":"8.99"},{"id":"product-745742","name":"اشتراك Disney+ | ملف خاص","url":"/dkfhae3/اشتراك Disney  ملف خاص","cat":"المسلسلات و الافلام","amount":9.99,"sku":"DKFHAE3","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745742.jpg","price":"9.99"},{"id":"product-745743","name":"اشتراك YouTube Premium لمدة شهر | على إيميلك","url":"/01lu2bj/اشتراك YouTube Premium لمدة شهر  على إيميلك","cat":"المسلسلات و الافلام","amount":8.99,"sku":"01LU2BJ","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745743.jpg","price":"8.99"},{"id":"product-745744","name":"اشتراك ChatGPT Plus لمدة شهر | مشترك","url":"/tehdoen/اشتراك ChatGPT Plus لمدة شهر  مشترك","cat":"الذكاء الاصطناعي","amount":7.99,"sku":"TEHDOEN","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745744.jpg","price":"7.99"},{"id":"product-745745","name":"اشتراك ChatGPT Plus لمدة شهر | حساب خاص","url":"/rv5u21p/اشتراك ChatGPT Plus لمدة شهر  حساب خاص","cat":"الذكاء الاصطناعي","amount":26.99,"sku":"RV5U21P","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745745.jpg","price":"26.99"},{"id":"product-745746","name":"اشتراك Gemini Pro لمدة 6 أشهر | دعوة خاصة","url":"/jr4uq2b/اشتراك Gemini Pro لمدة 6 أشهر  دعوة خاصة","cat":"الذكاء الاصطناعي","amount":29.99,"sku":"JR4UQ2B","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745746.jpg","price":"29.99"},{"id":"product-745747","name":"اشتراك Gemini Plus لمدة 6 أشهر | دعوة خاصة","url":"/56wkymy/اشتراك Gemini Plus لمدة 6 أشهر  دعوة خاصة","cat":"الذكاء الاصطناعي","amount":24.99,"sku":"56WKYMY","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745747.jpg","price":"24.99"},{"id":"product-745748","name":"اشتراك IPTV ستورنق لمدة شهر","url":"/xfmjnbp/اشتراك IPTV ستورنق لمدة شهر","cat":"اشتراكات IPTV","amount":28.99,"sku":"XFMJNBP","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745748.jpg","price":"28.99"},{"id":"product-745749","name":"اشتراك IPTV ستورنق لمدة 3 أشهر","url":"/zxbzgdz/اشتراك IPTV ستورنق لمدة 3 أشهر","cat":"اشتراكات IPTV","amount":54.99,"sku":"ZXBZGDZ","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745749.jpg","price":"54.99"},{"id":"product-745750","name":"اشتراك IPTV ستورنق لمدة 6 أشهر","url":"/nj10gfy/اشتراك IPTV ستورنق لمدة 6 أشهر","cat":"اشتراكات IPTV","amount":94.99,"sku":"NJ10GFY","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745750.jpg","price":"94.99"},{"id":"product-745751","name":"اشتراك IPTV ستورنق لمدة سنة","url":"/8pxbpot/اشتراك IPTV ستورنق لمدة سنة","cat":"اشتراكات IPTV","amount":144.99,"sku":"8PXBPOT","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745751.jpg","price":"144.99"},{"id":"product-745752","name":"اشتراك IPTV تركس لمدة شهر","url":"/wgki7z2/اشتراك IPTV تركس لمدة شهر","cat":"اشتراكات IPTV","amount":24.99,"sku":"WGKI7Z2","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745752.jpg","price":"24.99"},{"id":"product-745753","name":"اشتراك IPTV تركس لمدة 3 أشهر","url":"/g7n2z9y/اشتراك IPTV تركس لمدة 3 أشهر","cat":"اشتراكات IPTV","amount":40.99,"sku":"G7N2Z9Y","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745753.jpg","price":"40.99"},{"id":"product-745754","name":"اشتراك IPTV تركس لمدة 6 أشهر","url":"/wpqzhel/اشتراك IPTV تركس لمدة 6 أشهر","cat":"اشتراكات IPTV","amount":85.99,"sku":"WPQZHEL","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745754.jpg","price":"85.99"},{"id":"product-745755","name":"اشتراك IPTV تركس لمدة سنة","url":"/ix8iguv/اشتراك IPTV تركس لمدة سنة","cat":"اشتراكات IPTV","amount":130.99,"sku":"IX8IGUV","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745755.jpg","price":"130.99"},{"id":"product-745756","name":"اشتراك IPTV نيو","url":"/fplnk12/اشتراك IPTV نيو","cat":"اشتراكات IPTV","amount":21.99,"sku":"FPLNK12","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745756.jpg","price":"21.99"},{"id":"product-745757","name":"اشتراك IPTV نيو لمدة 3 أشهر","url":"/nw1lfcy/اشتراك IPTV نيو لمدة 3 أشهر","cat":"اشتراكات IPTV","amount":35.99,"sku":"NW1LFCY","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745757.jpg","price":"35.99"},{"id":"product-745758","name":"اشتراك IPTV نيو لمدة 6 أشهر","url":"/u1f8w7p/اشتراك IPTV نيو لمدة 6 أشهر","cat":"اشتراكات IPTV","amount":68.99,"sku":"U1F8W7P","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745758.jpg","price":"68.99"},{"id":"product-745759","name":"اشتراك IPTV نيو لمدة سنة","url":"/i4seq0x/اشتراك IPTV نيو لمدة سنة","cat":"اشتراكات IPTV","amount":128.99,"sku":"I4SEQ0X","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745759.jpg","price":"128.99"},{"id":"product-745760","name":"اشتراك Amazon Prime | ملف خاص","url":"/1mkt48c/اشتراك Amazon Prime  ملف خاص","cat":"المسلسلات و الافلام","amount":5.99,"sku":"1MKT48C","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745760.jpg","price":"5.99"},{"id":"product-745761","name":"اشتراك Amazon Prime | حساب كامل","url":"/71k6pm7/اشتراك Amazon Prime  حساب كامل","cat":"المسلسلات و الافلام","amount":15.99,"sku":"71K6PM7","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745761.jpg","price":"15.99"},{"id":"product-745762","name":"اشتراك Canva Pro لمدة سنة","url":"/6n78cd3/اشتراك Canva Pro لمدة سنة","cat":"التصميم والإبداع","amount":5.99,"sku":"6N78CD3","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745762.jpg","price":"5.99"},{"id":"product-745763","name":"بكج التاريخ | أكثر من 40,000 لعبة PC","url":"/m8yxcdx/بكج التاريخ  أكثر من 40,000 لعبة PC","cat":"ألعاب PC","amount":50.99,"sku":"M8YXCDX","src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/products/745763.jpg","price":"50.99"}];
+const STATIC_ART={"39193":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39193.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39193-wide.jpg"},"39200":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39200.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39200-wide.jpg"},"39198":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39198.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39198-wide.jpg"},"39192":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39192.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39192-wide.jpg"},"39199":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39199.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39199-wide.jpg"},"39201":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39201.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39201-wide.jpg"},"39203":{"src":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39203.jpg","wide":"https://cdn.jsdelivr.net/gh/AhmedDatori/wahj-media@c805edbd3adb0ce226350216738ba6fac265ea50/catalog/categories/39203-wide.jpg"}};
 const paths={
  pause:'M8 5v14m8-14v14',play:'M6 4v16l13-8Z',phone:'M7 3H4Q2 3 3 8a19 19 0 0 0 13 13q5 1 5-1v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2Z',plusBag:'M2 7h15l1 14H1ZM6 9V6a3.5 3.5 0 0 1 7 0v3M7 14h5m-2.5-2.5v5',
  home:'M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9',
@@ -62,13 +64,13 @@ const belongs=(p,c)=>same(p.cat,c.name);
 const byId=id=>cats.find(c=>c.id===id);
 const inGroup=(p,g)=>g.ids.includes(p.sku)||p.sku==='NETFLIX-PRIVATE-PROFILE-MONTH'&&g.ids.includes('18FOJED');
 // Flex sends two placeholder paths and sometimes leaves a lazy src alongside the upload.
-const valid=u=>u&&!/(?:placeholder|\/no[-_]?image[.-]|\/blank\.|\/spacer\.|^data:|^javascript:)/i.test(u);
+const valid=u=>u&&!/(?:placeholder|\/no[-_]?image[.-]|\/blank\.|\/spacer\.|^data:)/i.test(u);
 const artBase=()=>String(window.WAHG_CATALOG_ART_BASE||root.dataset.wahgArtBase||$('meta[name="wahg-catalog-art-base"]')?.content||'').trim().replace(/\/$/,'');
 const uploadedArt=(kind,key)=>{const base=artBase(),safe=String(key??'').trim();return base&&safe?base+'/'+kind+'/'+encodeURIComponent(safe)+'.webp':''};
-const productCode=url=>{try{return new URL(url,location.origin).pathname.split('/').filter(Boolean)[0]||''}catch{return ''}};
+const productCode=url=>{try{return href(url).split(/[?#]/)[0].split('/').filter(Boolean)[0]||''}catch{return ''}};
 const brokenArt=new Set();
 function categoryArt(c,banner=false){
- const u=c&&(banner?c.wide||uploadedArt('categories',c.id+'-wide'):c.src||uploadedArt('categories',c.id));
+ const u=c&&(banner?c.wide||STATIC_ART[c.id]?.wide||uploadedArt('categories',c.id+'-wide'):c.src||STATIC_ART[c.id]?.src||uploadedArt('categories',c.id));
  return u&&!brokenArt.has(u)?u:''
 }
 const productArt=(p,url='')=>p?.src||uploadedArt('products',p?.sku||productCode(url))||'';
@@ -108,27 +110,11 @@ function paintArt(){
   const banner=link.tagName==='H1',c=banner?byId(current):cats.find(c=>c.url===link.pathname);
   if(!c)continue;
   const badge=$('.wh-i,.wh-art',link),url=categoryArt(c,banner);
-  if(badge&&(badge.getAttribute('src')||'')!==url)badge.outerHTML=art(c,banner);
+  if(badge&&(badge.getAttribute('src')||'')!==url){const t=doc.createElement('template');t.innerHTML=art(c,banner);badge.replaceWith(t.content.firstElementChild)}
  }
 }
 let sought=false;
-async function gateArt(){
- if(sought||$('.s-block--categories')||cats.every(c=>c.src))return;
- sought=true;
- try{
-  const cache=JSON.parse(sessionStorage.getItem('wh-gates')||'null');
-  if(cache&&Date.now()-cache.time<300000){
-   cats.forEach(c=>{if(!c.src)c.src=cache.map[c.id]});
-   paintArt();return
-  }
- }catch{}
- try{
-  const response=await fetch('/',{priority:'low'});if(!response.ok)return;
-  const html=(await response.text()).match(/<section\b[^>]*s-block--categories[^>]*>[\s\S]*?<\/section>/i)?.[0];
-  if(!html)return;
-  const t=doc.createElement('template');t.innerHTML=html;scanArt(t.content);saveArt()
- }catch{}
-}
+function gateArt(){paintArt()}
 function saveArt(){
  try{sessionStorage.setItem('wh-gates',JSON.stringify({time:Date.now(),map:Object.fromEntries(cats.map(c=>[c.id,c.src]))}))}catch{}
 }
@@ -246,18 +232,7 @@ function centerTab(){
  if(rail&&chosen&&rail.scrollWidth>rail.clientWidth)
  rail.scrollLeft+=chosen.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-chosen.clientWidth)/2;
 }
-function switchTo(id,write){
- const stage=$('.wh-stage'),cat=byId(id);
- if(!stage||!listingRoute||!cat&&id!=='products')return;
- if(write)history.pushState({wh:id},'',cat?.url||'/products');
- current=id;root.dataset.wh=id;term='';sort='';
- doc.title=cat?.name||all;
- stage.innerHTML=listing();
- const options=$$('.wh-controls option');
- options.forEach(o=>{if(o.value.startsWith('/'))o.value=location.pathname+new URL(o.value,location.href).search});
- $$('.wh-nav a[href="/products"]').forEach(a=>{if(cat)a.removeAttribute('aria-current');else a.setAttribute('aria-current','page')});
- centerTab();render();window.scrollTo({top:0,behavior:'instant'});
-}
+function switchTo(id){location.assign((byId(id)?.url)||'/products')}
 function updates(){
  dock();
  const box=$('.wh-basket span');if(box)put(box,esc(prevCount||''));
@@ -283,9 +258,7 @@ function selectItem(e){
  if(current==='home'&&category&&link.matches('.wh-gate,.wh-side .wh-link')){
    e.preventDefault();jump(selected===category.id?'':category.id);return
  }
- if(listingRoute&&(category||link.pathname==='/products')&&!link.search&&done&&!failed&&!location.search){
-   e.preventDefault();$('.wh-dialog[open]')?.close();switchTo(category?.id||'products',true)
- }
+ if(listingRoute&&(category||link.pathname==='/products'))$('.wh-dialog[open]')?.close();
 }
 function carousel(el,act){
  const rail=$('.wh-track',el.closest('.wh-lane'));
@@ -332,7 +305,7 @@ function quick(el){
  const id=el.dataset.product,item=catalog.find(p=>p.id==='product-'+id);
  let form=doc.getElementById('addToCart-'+id)||item?.form;
  const b=liveButton(form,id);
- if(!b){location.href=$('a',el.parentElement).href;return}
+ if(!b){$('a',el.parentElement).click();return}
  // The theme delegates clicks to document and looks up the original IDs.
  if(!form.isConnected){
   const host=node('div','wh-native');
@@ -376,29 +349,15 @@ function merge(a,b){
  }
  return [...map.values()]
 }
-async function fetchPage(n){
- const params=new URLSearchParams({page:n});
- const q=new URLSearchParams(location.search);
- for(let k of ['order','sort'])if(q.get(k))params.set(k,q.get(k));
- const res=await fetch('/load-more/products?'+params,{headers:{'X-Requested-With':'XMLHttpRequest'}});
- if(!res.ok)throw Error();
- const data=await res.json(),template=doc.createElement('template');template.innerHTML=data.html||'';
- return {items:records(template.content),total:+data.total};
-}
 function load(){
- if(!loading)loading=(async()=>{
-   done=false;
-   failed=false;
-   for(let n=1;;n++){
-     const {items,total}=await fetchPage(n),count=catalog.length;
-     catalog=merge(catalog,items);
-     if(!catalog.length&&total)throw Error();
-     if(!items.length||catalog.length>=total)break;
-     if(catalog.length===count&&n>1)break;
-   }
- })().catch(()=>{failed=true;loading=null}).finally(safe(()=>{done=true;render();results()}));
+ if(!loading)loading=Promise.resolve().then(()=>{
+  done=false;failed=false;
+  const live=merge([],records($('#load_data')));
+  catalog=merge(STATIC_CATALOG.map(p=>({...p,price:'<span class=\"price\">'+esc(p.price)+'<i class=\"twicon-sar-new\"></i></span>'})),live);
+ }).catch(()=>{failed=true}).finally(safe(()=>{done=true;render();results()}));
  return loading
 }
+
 function groupsBar(){
  return '<div class="wh-choices" role="group" aria-label="'+dept+'">'+[tr('الكل','All'),...groups.map(g=>g.title)].map((t,i)=>'<button type="button" data-choice="'+i+'" aria-pressed="'+(active===String(i)||(!i&&!active))+'">'+'<bdi>'+bidi(t)+'</bdi></button>').join('')+'</div>';
 }
@@ -527,7 +486,7 @@ function refresh(){
  const main=$('.main-container-wrapper>.container-fluid'); if(!main)return;
  if(!current){
  const nav=$$('#mobile-menu li a[href]');
- cats=nav.map(a=>({name:txt(a),url:href(a.href),id:href(a.href).split('/').filter(Boolean).pop()})).filter(c=>/^\d+$/.test(c.id));
+ cats=nav.map(a=>({name:txt(a),url:href(a.href),id:href(a.href).split('/').filter(Boolean).pop()})).filter(c=>/^\d+$/.test(c.id));cats.forEach(c=>{c.src=STATIC_ART[c.id]?.src||'';c.wide=STATIC_ART[c.id]?.wide||''});
  groups=$$('.wh-group,.load-products').map(el=>({title:el.dataset.title,ids:(el.dataset.ids||'').split(',')}));
  const path=location.pathname.replace(/\/$/,'');
  current=path==='/checkout/cart'?'cart':$('.s-block--categories')?'home':$('.product-detail')?'detail':$('#load_data')?(path==='/search'?'search':cats.find(c=>path.endsWith('/'+c.id))?.id||'products'):$('.error-container')?'lost':path==='/customer/login'||$('.account-head')?'login':'base';
@@ -582,7 +541,7 @@ const start=safe(()=>{
   clearTimeout(timer);timer=setTimeout(sync,120)
  }).observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','data-src','data-srcset','data-bg','disabled']});
  window.addEventListener('load',()=>{sync();centerTab()});
- window.addEventListener('popstate',safe(()=>{if(listingRoute) switchTo(cats.find(c=>c.url===location.pathname)?.id||'products',false)}));
+
  doc.addEventListener('click',safe(e=>{
  selectItem(e);
  const control=e.target.closest('button[data-wh]'),action=control?.dataset.wh;
@@ -600,7 +559,7 @@ const start=safe(()=>{
  $('.wh-dialog[open]')?.close();
  if(action==='up')window.scrollTo(0,0);
  if(action==='user'){
- const loginBtn=$('#customerLogin'); if(loginBtn)loginBtn.click();else if($('#mainnav .header-innerLeft a:not(.s-cart-summary-wrapper)'))$('#mainnav .header-innerLeft a:not(.s-cart-summary-wrapper)').click();else location.href='/customer/login'
+ const loginBtn=$('#customerLogin'); if(loginBtn)loginBtn.click();else if($('#mainnav .header-innerLeft a:not(.s-cart-summary-wrapper)'))$('#mainnav .header-innerLeft a:not(.s-cart-summary-wrapper)').click();else location.assign('/customer/login')
  }
  if(action==='lang')$('#mainnav button.lang')?.click();
  if(action==='lens')$('#mainnav .search-btn')?.click();
@@ -612,8 +571,8 @@ const start=safe(()=>{
  }));
  doc.addEventListener('change',safe(e=>{
  if(e.target.matches('.wh-controls select')){
- let v=e.target.value;if(v.startsWith('/')){location.href=v;return}
- if(!v&&current!=='home'){const url=new URL(location.href);url.searchParams.delete('order');url.searchParams.delete('sort');location.href=url.href;return}
+ let v=e.target.value;if(v.startsWith('/')){location.assign(v);return}
+ if(!v&&current!=='home'){const clean=location.pathname;location.assign(clean);return}
  sort=v;render();
  }
  }));
@@ -625,7 +584,7 @@ const start=safe(()=>{
  if(e.target.matches?.('.wh-cover img,.wh-mini img'))e.target.parentElement.innerHTML=plaque(e.target.alt);
  if(e.target.matches?.('.wh-art')){
   const el=e.target.closest('a,h1'),id=el?.tagName==='H1'?current:cats.find(c=>c.url===el?.pathname)?.id;
-  brokenArt.add(e.target.getAttribute('src'));e.target.outerHTML=ic(id)
+  brokenArt.add(e.target.getAttribute('src'));const t=doc.createElement('template');t.innerHTML=ic(id);e.target.replaceWith(t.content.firstElementChild)
  }
  if(e.target.id==='pro-img')audience();
  if(e.target.matches?.('.wh-item-pic'))cartArt($('.main-container-wrapper'));
